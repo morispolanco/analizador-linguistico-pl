@@ -1,6 +1,6 @@
-
 {
   "name": "Copy of Analizador Lingüístico de Prensa",
   "description": "Una aplicación para analizar errores comunes en el idioma español en artículos de prensa de diversas secciones, generando explicaciones didácticas basadas en normativas de la RAE y FundéuRAE.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "prompt": ""
 }

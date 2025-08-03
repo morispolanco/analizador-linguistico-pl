@@ -25,7 +25,8 @@ const App: React.FC = () => {
       setGroundingSources(sources);
     } catch (err) {
       console.error(err);
-      setError('Ocurrió un error al analizar los artículos. Por favor, asegúrate de que la fecha sea válida e inténtalo de nuevo más tarde.');
+      const message = err instanceof Error ? err.message : 'Ocurrió un error al analizar los artículos. Por favor, asegúrate de que la fecha sea válida e inténtalo de nuevo más tarde.';
+      setError(message);
     } finally {
       setIsLoading(false);
     }

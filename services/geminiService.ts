@@ -36,6 +36,11 @@ export const analysisService = async (date: string): Promise<{ results: Analysis
     });
 
     const rawText = response.text;
+
+    if (!rawText || rawText.trim() === '') {
+        throw new Error("No se encontraron artículos para la fecha seleccionada o la respuesta de la IA estaba vacía. Por favor, intenta con otra fecha.");
+    }
+
     let jsonText = rawText;
 
     // Clean the response to extract only the JSON part.
@@ -82,8 +87,9 @@ export const analysisService = async (date: string): Promise<{ results: Analysis
 
   } catch (error) {
     console.error("Error calling Gemini API:", error);
-    if (error instanceof Error && error.message.includes("JSON")) {
-      throw error;
+    if (error instanceof Error) {
+        // Re-throw specific errors to be caught by the UI
+        throw error;
     }
     throw new Error("No se pudo obtener una respuesta válida del servicio de análisis.");
   }
